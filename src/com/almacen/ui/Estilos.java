@@ -6,7 +6,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 import java.awt.*;
 
-/** Fábrica de componentes con la apariencia común de toda la aplicación. */
+/** Aquí creo los componentes con la apariencia que comparten todas las ventanas. */
 public final class Estilos {
     public static final Color AZUL = new Color(0x1F5FBF);
     public static final Color AZUL_CLARO = new Color(0xDCE9FA);
@@ -44,21 +44,21 @@ public final class Estilos {
     }
 
     public static JPasswordField campoClave() {
-        JPasswordField t = new JPasswordField(18); // el texto se muestra oculto (••••)
+        JPasswordField t = new JPasswordField(18); // el texto se muestra oculto (••••), por eso uso JPasswordField
         t.setFont(NORMAL);
         t.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(AZUL_BORDE), new EmptyBorder(5, 8, 5, 8)));
         return t;
     }
 
-    /** primario = botón azul con texto blanco; si no, botón gris. */
+    /** Si primario es true, el botón es azul con texto blanco; si no, gris. */
     public static BotonRedondeado boton(String texto, Icon icono, boolean primario) {
         return new BotonRedondeado(texto, icono, primario ? AZUL : GRIS, primario ? Color.WHITE : TEXTO);
     }
 
     public static Color colorIcono(boolean primario) { return primario ? Color.WHITE : TEXTO; }
 
-    /** Aplica el estilo a una tabla y la devuelve dentro de un JScrollPane. */
+    /** Le da el estilo a una tabla y la devuelve dentro de un JScrollPane. */
     public static JScrollPane tabla(JTable t) {
         t.setFont(NORMAL);
         t.setRowHeight(28);

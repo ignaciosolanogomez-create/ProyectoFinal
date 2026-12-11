@@ -13,7 +13,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Listado de productos del almacén (CRUD) con Nuevo, Editar, Eliminar y Volver. */
+/** Listado de productos del almacén con los botones Nuevo, Editar, Eliminar y Volver (el CRUD). */
 public class ProductosFrame extends BaseFrame {
     private static final DecimalFormat MONEDA = new DecimalFormat("$#,##0.00");
 
@@ -37,7 +37,7 @@ public class ProductosFrame extends BaseFrame {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         tabla = new JTable(modelo);
-        // Al hacer clic en un producto del listado se abre el formulario con sus datos
+        // al hacer clic en un producto del listado se abre el formulario con sus datos
         tabla.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 1 && tabla.rowAtPoint(e.getPoint()) >= 0) editar();
@@ -65,7 +65,7 @@ public class ProductosFrame extends BaseFrame {
         return root;
     }
 
-    /** Recarga el listado desde la BD (los cambios se reflejan automáticamente). */
+    /** Vuelve a cargar el listado desde la base de datos, así los cambios se ven al momento. */
     private void cargar() {
         try {
             productos.clear();

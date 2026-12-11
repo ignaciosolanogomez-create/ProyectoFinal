@@ -9,9 +9,10 @@ import java.awt.*;
 import java.sql.SQLException;
 
 /**
- * Formulario "Nuevo / Editar Producto".
- * Si producto == null es un alta; si no, edición (se muestra también el botón Eliminar).
- * Al guardar o eliminar la ventana se cierra y el listado se refresca solo.
+ * Formulario de Nuevo / Editar Producto.
+ * Si producto es null es uno nuevo; si no, estoy editando uno que ya existe
+ * (y ahí también aparece el botón Eliminar).
+ * Al guardar o eliminar, la ventana se cierra y el listado se refresca solo.
  */
 public class ProductoDialog extends JDialog {
     private static final String[] CATEGORIAS = {"Electrónica", "Accesorios", "Hogar", "Herramientas", "Oficina", "Otros"};
@@ -30,7 +31,7 @@ public class ProductoDialog extends JDialog {
         this.alTerminar = alTerminar;
 
         cmbCategoria.setFont(Estilos.NORMAL);
-        cmbCategoria.setEditable(true); // se puede elegir una categoria o escribir una nueva
+        cmbCategoria.setEditable(true); // se puede elegir una categoría de la lista o escribir una nueva
         cmbCategoria.addItem(PLACEHOLDER);
         for (String c : CATEGORIAS) cmbCategoria.addItem(c);
 
@@ -90,7 +91,7 @@ public class ProductoDialog extends JDialog {
     private void guardar() {
         String nombre = txtNombre.getText().trim();
         String marca = txtMarca.getText().trim();
-        // tomo lo que esta escrito en el combo (funciona tanto si se eligio como si se escribio)
+        // tomo lo que está escrito en el combo: funciona si se eligió una opción o si se escribió
         Object cat = cmbCategoria.getEditor().getItem();
         if (Validador.vacio(nombre) || Validador.vacio(marca) || cat == null || PLACEHOLDER.equals(cat)
                 || Validador.vacio(txtPrecio.getText()) || Validador.vacio(txtCantidad.getText())) {

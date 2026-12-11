@@ -4,7 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-/** Utilidad para cifrar contraseñas con SHA-256 (64 caracteres, caben en varchar(140)). */
+/** Sirve para cifrar las contraseñas con SHA-256. El resultado son 64 caracteres, así que caben en el varchar(140) de la base de datos. */
 public final class Seguridad {
     private Seguridad() {}
 

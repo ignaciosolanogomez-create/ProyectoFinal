@@ -5,7 +5,7 @@ import com.almacen.model.Usuario;
 import javax.swing.*;
 import java.awt.*;
 
-/** Menú principal: Gestión de Usuarios, Gestión de Productos y Cerrar Sesión. */
+/** Menú principal: desde aquí se entra a Gestión de Usuarios, Gestión de Productos o se cierra la sesión. */
 public class MenuFrame extends BaseFrame {
     private final Usuario usuarioActual;
 

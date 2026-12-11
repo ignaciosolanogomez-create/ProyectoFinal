@@ -2,14 +2,14 @@ package com.almacen.model;
 
 /**
  * Usuario es una persona que puede entrar al sistema.
- * HERENCIA: hereda de Persona el nombre, apellido, teléfono y correo,
- * y aquí solo agrego el usuario y la contraseña.
- * POLIMORFISMO: cambio el método descripción() para que diga otra cosa.
+ * Hereda de Persona el nombre, apellido, teléfono y correo, y aquí solo agrego
+ * el nombre de usuario y la contraseña (eso es la herencia).
+ * También cambio el método descripcion() para que diga otra cosa (polimorfismo).
  */
 public class Usuario extends Persona {
     private int id;
     private String userName;
-    private String password; // se guarda como hash SHA-256 (ver util.Seguridad)
+    private String password; // se guarda cifrada con SHA-256 (ver util.Seguridad)
 
     public Usuario(int id, String userName, String nombre, String apellido,
                    String telefono, String email, String password) {

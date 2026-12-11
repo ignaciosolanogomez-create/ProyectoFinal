@@ -1,6 +1,6 @@
 package com.almacen.util;
 
-/** Validaciones reutilizables de formularios. */
+/** Validaciones que se repiten en los formularios, puestas aquí para reutilizarlas. */
 public final class Validador {
     private Validador() {}
 
@@ -14,7 +14,7 @@ public final class Validador {
         return s.matches("^[0-9+\\-() ]{7,20}$");
     }
 
-    /** Devuelve el entero o null si el texto no es un número entero >= 0. */
+    /** Devuelve el número entero, o null si el texto no es un número entero mayor o igual a 0. */
     public static Integer enteroNoNegativo(String s) {
         try {
             int v = Integer.parseInt(s.trim().replace(",", ""));

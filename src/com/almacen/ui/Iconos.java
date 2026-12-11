@@ -4,7 +4,7 @@ import javax.swing.Icon;
 import java.awt.*;
 import java.awt.geom.*;
 
-/** Iconos vectoriales dibujados con Java2D (no hace falta ningún archivo de imagen). */
+/** Iconos dibujados con Java2D, así no hace falta ningún archivo de imagen. */
 public final class Iconos {
     private interface Pintor { void pintar(Graphics2D g, double s, Color c); }
 

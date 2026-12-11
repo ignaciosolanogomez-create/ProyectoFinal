@@ -5,13 +5,13 @@ import java.awt.*;
 
 /**
  * BaseFrame es la ventana base, o sea que todas las demás ventanas heredan de aquí.
- * ABSTRACCIÓN Y HERENCIA: así todas comparten el mismo código para armar la ventana.
+ * Así todas comparten el mismo código para armar la ventana (abstracción y herencia).
  *
- * PATRÓN TEMPLATE METHOD: el método iniciar() siempre hace lo mismo (arma la ventana),
+ * Es como un Template Method: el método iniciar() siempre hace lo mismo (arma la ventana),
  * y lo único que cambia es construirContenido(), que cada ventana hija decide.
  */
 public abstract class BaseFrame extends JFrame {
-    protected final BaseFrame anterior; // ventana a la que se regresa con "Volver"
+    protected final BaseFrame anterior; // ventana a la que se regresa con el botón "Volver"
 
     protected BaseFrame(String titulo, BaseFrame anterior) {
         super(titulo);
@@ -19,10 +19,10 @@ public abstract class BaseFrame extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
 
-    /** Cada ventana construye su propio contenido . */
+    /** Cada ventana construye su propio contenido. */
     protected abstract JComponent construirContenido();
 
-    /** Método plantilla: se llama al final del constructor de cada subclase. */
+    /** Este es el método plantilla: se llama al final del constructor de cada subclase. */
     protected final void iniciar(int ancho, int alto) {
         getContentPane().setBackground(Estilos.FONDO);
         setLayout(new BorderLayout());
@@ -32,7 +32,7 @@ public abstract class BaseFrame extends JFrame {
         setLocationRelativeTo(anterior);
     }
 
-    /** Cierra esta ventana y muestra la anterior. */
+    /** Cierra esta ventana y vuelve a mostrar la anterior. */
     protected void volver() {
         dispose();
         if (anterior != null) anterior.setVisible(true);
@@ -55,7 +55,7 @@ public abstract class BaseFrame extends JFrame {
         error("Error con la base de datos:\n" + ex.getMessage());
     }
 
-    /** Panel con relleno y fondo de la aplicación. */
+    /** Crea un panel con el fondo de la aplicación. */
     protected static JPanel panel(LayoutManager lm) {
         JPanel p = new JPanel(lm);
         p.setBackground(Estilos.FONDO);

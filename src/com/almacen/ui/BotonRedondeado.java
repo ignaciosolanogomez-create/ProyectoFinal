@@ -3,7 +3,7 @@ package com.almacen.ui;
 import javax.swing.*;
 import java.awt.*;
 
-/** Botón con esquinas redondeadas y efecto al pasar el mouse. */
+/** Botón con esquinas redondeadas y un efecto cuando pasas el mouse por encima. */
 public class BotonRedondeado extends JButton {
     private final Color base;
 

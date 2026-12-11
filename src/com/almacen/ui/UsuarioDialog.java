@@ -11,7 +11,7 @@ import java.sql.SQLException;
 
 /**
  * Formulario para crear un usuario nuevo o actualizar uno existente.
- * Si el usuario es null es uno nuevo, y si no, se estan editando sus datos.
+ * Si el usuario es null es uno nuevo; si no, estoy editando sus datos.
  */
 public class UsuarioDialog extends JDialog {
     private final UsuarioDAO dao = new UsuarioDAO();

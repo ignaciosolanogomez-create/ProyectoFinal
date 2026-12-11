@@ -8,14 +8,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DAO de productos (PATRÓN DAO).
+ * DAO de productos .
  * Aquí están todas las consultas SQL de los productos.
  *
  * La tabla productos tiene estas columnas:
  * idProducto, NombreProducto, MarcaProducto, CategoriaProducto, PrecioProducto,
  * StockProducto, created_at, updated_at, deleted_at
  *
- * Igual que en usuarios, no borro las filas: les pongo fecha en deleted_at.
+ * Igual que en usuarios, no borro las filas de verdad: solo les pongo una fecha
+ * en deleted_at para que dejen de aparecer en la lista.
  */
 public class ProductoDAO implements CrudDAO<Producto> {
 
@@ -69,7 +70,7 @@ public class ProductoDAO implements CrudDAO<Producto> {
 
     @Override
     public void eliminar(int id) throws SQLException {
-        // no borro la fila de verdad, solo le pongo la fecha para que no aparezca en la lista
+        // no borro la fila de verdad: solo le pongo la fecha en deleted_at para que no aparezca en la lista
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement("UPDATE productos SET deleted_at = NOW() WHERE idProducto = ?")) {
             ps.setInt(1, id);

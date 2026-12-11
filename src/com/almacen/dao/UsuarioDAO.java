@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DAO de usuarios (PATRÓN DAO).
- * La idea es que las ventanas no hablen directo con la base de datos,
+ * DAO de usuarios (el patrón DAO que vimos en clase).
+ * La idea es que las ventanas no hablen directo con la base de datos:
  * todo lo de usuarios se hace aquí con SQL.
  *
  * La tabla usuarios tiene estas columnas:
@@ -35,7 +35,7 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
         return lista;
     }
 
-    // si el usuario y la contraseña coinciden devuelve el usuario, si no devuelve null
+    // si el usuario y la contraseña coinciden devuelve el usuario; si no, devuelve null
     public Usuario autenticar(String userName, String passwordPlano) throws SQLException {
         String sql = "SELECT " + COLUMNAS + " FROM usuarios WHERE UserName = ? AND Password = ? AND deleted_at IS NULL";
         try (Connection c = Conexion.getInstancia().obtener();
@@ -61,7 +61,7 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
         }
     }
 
-    // ojo: la contraseña tiene que venir ya cifrada
+    // ojo: la contraseña tiene que venir ya cifrada con SHA-256, no en texto plano
     @Override
     public void insertar(Usuario u) throws SQLException {
         String sql = "INSERT INTO usuarios (UserName, Nombre, Apellido, Telefono, Email, Password) VALUES (?,?,?,?,?,?)";
@@ -77,7 +77,7 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
         }
     }
 
-    // actualiza los datos, y la contraseña solo cambia si escribieron una nueva
+    // actualizo los datos, y la contraseña solo la cambio si escribieron una nueva
     @Override
     public void actualizar(Usuario u) throws SQLException {
         boolean cambiaClave = u.getPassword() != null && !u.getPassword().isEmpty();
@@ -99,7 +99,7 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
 
     @Override
     public void eliminar(int id) throws SQLException {
-        // no borro la fila de verdad, solo le pongo la fecha para que no aparezca en la lista
+        // no borro la fila de verdad: solo le pongo la fecha en deleted_at para que no aparezca en la lista
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement("UPDATE usuarios SET deleted_at = NOW() WHERE idUser = ?")) {
             ps.setInt(1, id);

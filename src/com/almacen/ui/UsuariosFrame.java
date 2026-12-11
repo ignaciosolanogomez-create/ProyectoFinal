@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Listado de usuarios registrados con Nuevo, Actualizar, Eliminar y Volver.
+ * Listado de usuarios registrados con los botones Nuevo, Actualizar, Eliminar y Volver.
  * Uso UsuarioDAO para sacar y cambiar los datos de la base de datos.
  */
 public class UsuariosFrame extends BaseFrame {
@@ -66,7 +66,7 @@ public class UsuariosFrame extends BaseFrame {
         return root;
     }
 
-    /** Recarga la tabla desde la BD: así los cambios se ven automáticamente. */
+    /** Vuelve a cargar la tabla desde la base de datos, así los cambios se ven al momento. */
     private void cargar() {
         try {
             usuarios.clear();
@@ -106,7 +106,7 @@ public class UsuariosFrame extends BaseFrame {
             error("No puede eliminar el usuario con el que inició sesión.");
             return;
         }
-        // POLIMORFISMO: descripcion() devuelve el texto adecuado según el tipo de objeto
+        // polimorfismo: descripcion() devuelve el texto adecuado según el tipo de objeto
         if (!confirmar("¿Seguro que desea eliminar " + u.descripcion() + "?")) return;
         try {
             usuarioDAO.eliminar(u.getId());

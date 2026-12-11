@@ -2,8 +2,8 @@ package com.almacen.model;
 
 /**
  * Producto es un artículo del almacén.
- * ENCAPSULAMIENTO: los datos son privados y se manejan con getters y setters.
- * POLIMORFISMO: también tiene descripción() pero responde diferente a un usuario.
+ * Los datos son privados y se manejan con getters y setters (encapsulamiento).
+ * También tiene descripcion(), pero responde diferente que un usuario (polimorfismo).
  */
 public class Producto implements Describible {
     private int id;

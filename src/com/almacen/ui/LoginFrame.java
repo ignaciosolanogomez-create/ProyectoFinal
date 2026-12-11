@@ -8,7 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.sql.SQLException;
 
-/** Ventana de inicio de sesión. Hereda de BaseFrame. */
+/** Ventana de inicio de sesión. Hereda de BaseFrame para reutilizar lo de la ventana. */
 public class LoginFrame extends BaseFrame {
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
     private JTextField txtUsuario;

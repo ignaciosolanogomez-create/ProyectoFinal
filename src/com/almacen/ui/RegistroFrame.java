@@ -11,7 +11,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Ventana de registro de nuevos usuarios. */
+/** Ventana para registrar usuarios nuevos. */
 public class RegistroFrame extends BaseFrame {
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
     private JTextField txtNombre, txtApellido, txtUsuario, txtTelefono, txtEmail;

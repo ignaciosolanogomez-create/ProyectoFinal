@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DAO de usuarios (el patrón DAO que vimos en clase).
+ * DAO de usuarios.
  * La idea es que las ventanas no hablen directo con la base de datos:
  * todo lo de usuarios se hace aquí con SQL.
  *
@@ -17,7 +17,7 @@ import java.util.List;
  * idUser, UserName, Nombre, Apellido, Telefono, Email, Password,
  * created_at, updated_at, deleted_at
  *
- * No borro las filas de verdad: les pongo una fecha en deleted_at y ya no aparecen.
+ * No borro las filas de verdad les pongo una fecha en deleted_at y ya no aparecen.
  */
 public class UsuarioDAO implements CrudDAO<Usuario> {
 

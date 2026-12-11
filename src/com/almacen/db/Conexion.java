@@ -8,8 +8,8 @@ import java.sql.SQLException;
 
 /**
  * Esta clase es la que se conecta con la base de datos.
- * Usé el patrón Singleton (lo vimos en clase): así en todo el programa hay una sola
- * conexión y no estoy creando una nueva en cada ventana.
+ * 
+ * 
  */
 public final class Conexion {
     private static final String JDBC_URL = "jdbc:mysql://mysql-2773bfae-mysql-p1.g.aivencloud.com:12384/almacenitlafinal?sslMode=REQUIRED&serverTimezone=UTC";

@@ -12,18 +12,14 @@ import java.sql.SQLException;
  * y no esté creando una nueva en cada ventana.
  */
 public final class Conexion {
+    private static final String JDBC_URL = "jdbc:mysql://mysql-2773bfae-mysql-p1.g.aivencloud.com:12384/almacenitlafinal?sslMode=REQUIRED&serverTimezone=UTC";
+    private static final String USERNAME = "estudiantes";
+    private static final String PASSWORD = "ITLA_P1!r8K4xN7mQ2vL9";
+
     // aqui se guarda la unica instancia que va a existir
     private static Conexion instancia;
 
-    private final String url;
-    private final String usuario;
-    private final String clave;
-
     private Conexion() {
-        this.url = env("DB_URL",
-                "jdbc:mysql://mysql-2773bfae-mysql-p1.g.aivencloud.com:12384/almacenitlafinal");
-        this.usuario = env("DB_USER", "avnadmin");
-        this.clave = env("DB_PASSWORD", "AVNS_vIImgKr7gPuXTjN-LK5");
     }
 
 
@@ -37,11 +33,6 @@ public final class Conexion {
 
 
     public Connection obtener() throws SQLException {
-        return DriverManager.getConnection(url, usuario, clave);
-    }
-
-    private static String env(String nombre, String porDefecto) {
-        String v = System.getenv(nombre);
-        return (v == null || v.isBlank()) ? porDefecto : v;
+        return DriverManager.getConnection(JDBC_URL, USERNAME, PASSWORD);
     }
 }

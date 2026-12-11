@@ -14,18 +14,19 @@ import java.util.List;
  * todo lo de usuarios se hace aquí con SQL.
  *
  * La tabla usuarios tiene estas columnas:
- * id, usuario, nombre, apellido, telefono, correo, password, created_at, updated_at, deleted_at
+ * idUser, UserName, Nombre, Apellido, Telefono, Email, Password,
+ * created_at, updated_at, deleted_at
  *
  * No borro las filas de verdad: les pongo una fecha en deleted_at y ya no aparecen.
  */
 public class UsuarioDAO implements CrudDAO<Usuario> {
 
-    private static final String COLUMNAS = "id, usuario, nombre, apellido, telefono, correo, password";
+    private static final String COLUMNAS = "idUser, UserName, Nombre, Apellido, Telefono, Email, Password";
 
     @Override
     public List<Usuario> listar() throws SQLException {
         List<Usuario> lista = new ArrayList<>();
-        String sql = "SELECT " + COLUMNAS + " FROM usuarios WHERE deleted_at IS NULL ORDER BY nombre, apellido";
+        String sql = "SELECT " + COLUMNAS + " FROM usuarios WHERE deleted_at IS NULL ORDER BY Nombre, Apellido";
         try (Connection c = Conexion.getInstancia().obtener();
              Statement st = c.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
@@ -36,7 +37,7 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
 
     // si el usuario y la contraseña coinciden devuelve el usuario, si no devuelve null
     public Usuario autenticar(String userName, String passwordPlano) throws SQLException {
-        String sql = "SELECT " + COLUMNAS + " FROM usuarios WHERE usuario = ? AND password = ? AND deleted_at IS NULL";
+        String sql = "SELECT " + COLUMNAS + " FROM usuarios WHERE UserName = ? AND Password = ? AND deleted_at IS NULL";
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, userName);
@@ -48,7 +49,7 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
     }
 
     public boolean existeUserName(String userName, int excluirId) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM usuarios WHERE usuario = ? AND id <> ? AND deleted_at IS NULL";
+        String sql = "SELECT COUNT(*) FROM usuarios WHERE UserName = ? AND idUser <> ? AND deleted_at IS NULL";
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, userName);
@@ -63,7 +64,7 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
     // ojo: la contraseña tiene que venir ya cifrada
     @Override
     public void insertar(Usuario u) throws SQLException {
-        String sql = "INSERT INTO usuarios (usuario, nombre, apellido, telefono, correo, password) VALUES (?,?,?,?,?,?)";
+        String sql = "INSERT INTO usuarios (UserName, Nombre, Apellido, Telefono, Email, Password) VALUES (?,?,?,?,?,?)";
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, u.getUserName());
@@ -80,8 +81,8 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
     @Override
     public void actualizar(Usuario u) throws SQLException {
         boolean cambiaClave = u.getPassword() != null && !u.getPassword().isEmpty();
-        String sql = "UPDATE usuarios SET usuario=?, nombre=?, apellido=?, telefono=?, correo=?"
-                + (cambiaClave ? ", password=?" : "") + " WHERE id=?";
+        String sql = "UPDATE usuarios SET UserName=?, Nombre=?, Apellido=?, Telefono=?, Email=?"
+                + (cambiaClave ? ", Password=?" : "") + " WHERE idUser=?";
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement(sql)) {
             int i = 1;
@@ -100,15 +101,15 @@ public class UsuarioDAO implements CrudDAO<Usuario> {
     public void eliminar(int id) throws SQLException {
         // no borro la fila de verdad, solo le pongo la fecha para que no aparezca en la lista
         try (Connection c = Conexion.getInstancia().obtener();
-             PreparedStatement ps = c.prepareStatement("UPDATE usuarios SET deleted_at = NOW() WHERE id = ?")) {
+             PreparedStatement ps = c.prepareStatement("UPDATE usuarios SET deleted_at = NOW() WHERE idUser = ?")) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
     }
 
     private Usuario mapear(ResultSet rs) throws SQLException {
-        return new Usuario(rs.getInt("id"), rs.getString("usuario"), rs.getString("nombre"),
-                rs.getString("apellido"), rs.getString("telefono"), rs.getString("correo"),
-                rs.getString("password"));
+        return new Usuario(rs.getInt("idUser"), rs.getString("UserName"), rs.getString("Nombre"),
+                rs.getString("Apellido"), rs.getString("Telefono"), rs.getString("Email"),
+                rs.getString("Password"));
     }
 }

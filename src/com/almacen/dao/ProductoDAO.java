@@ -12,7 +12,8 @@ import java.util.List;
  * Aquí están todas las consultas SQL de los productos.
  *
  * La tabla productos tiene estas columnas:
- * id, nombre, marca, categoria, precio, cantidad, created_at, updated_at, deleted_at
+ * idProducto, NombreProducto, MarcaProducto, CategoriaProducto, PrecioProducto,
+ * StockProducto, created_at, updated_at, deleted_at
  *
  * Igual que en usuarios, no borro las filas: les pongo fecha en deleted_at.
  */
@@ -21,14 +22,15 @@ public class ProductoDAO implements CrudDAO<Producto> {
     @Override
     public List<Producto> listar() throws SQLException {
         List<Producto> lista = new ArrayList<>();
-        String sql = "SELECT id, nombre, marca, categoria, precio, cantidad FROM productos "
-                + "WHERE deleted_at IS NULL ORDER BY nombre";
+        String sql = "SELECT idProducto, NombreProducto, MarcaProducto, CategoriaProducto, PrecioProducto, StockProducto "
+                + "FROM productos WHERE deleted_at IS NULL ORDER BY NombreProducto";
         try (Connection c = Conexion.getInstancia().obtener();
              Statement st = c.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
-                lista.add(new Producto(rs.getInt("id"), rs.getString("nombre"), rs.getString("marca"),
-                        rs.getString("categoria"), rs.getInt("precio"), rs.getInt("cantidad")));
+                lista.add(new Producto(rs.getInt("idProducto"), rs.getString("NombreProducto"),
+                        rs.getString("MarcaProducto"), rs.getString("CategoriaProducto"),
+                        rs.getInt("PrecioProducto"), rs.getInt("StockProducto")));
             }
         }
         return lista;
@@ -36,7 +38,8 @@ public class ProductoDAO implements CrudDAO<Producto> {
 
     @Override
     public void insertar(Producto p) throws SQLException {
-        String sql = "INSERT INTO productos (nombre, marca, categoria, precio, cantidad) VALUES (?,?,?,?,?)";
+        String sql = "INSERT INTO productos (NombreProducto, MarcaProducto, CategoriaProducto, PrecioProducto, StockProducto) "
+                + "VALUES (?,?,?,?,?)";
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, p.getNombre());
@@ -50,7 +53,8 @@ public class ProductoDAO implements CrudDAO<Producto> {
 
     @Override
     public void actualizar(Producto p) throws SQLException {
-        String sql = "UPDATE productos SET nombre=?, marca=?, categoria=?, precio=?, cantidad=? WHERE id=?";
+        String sql = "UPDATE productos SET NombreProducto=?, MarcaProducto=?, CategoriaProducto=?, PrecioProducto=?, StockProducto=? "
+                + "WHERE idProducto=?";
         try (Connection c = Conexion.getInstancia().obtener();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, p.getNombre());
@@ -67,7 +71,7 @@ public class ProductoDAO implements CrudDAO<Producto> {
     public void eliminar(int id) throws SQLException {
         // no borro la fila de verdad, solo le pongo la fecha para que no aparezca en la lista
         try (Connection c = Conexion.getInstancia().obtener();
-             PreparedStatement ps = c.prepareStatement("UPDATE productos SET deleted_at = NOW() WHERE id = ?")) {
+             PreparedStatement ps = c.prepareStatement("UPDATE productos SET deleted_at = NOW() WHERE idProducto = ?")) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }

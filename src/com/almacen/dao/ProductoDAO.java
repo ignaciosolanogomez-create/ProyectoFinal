@@ -15,7 +15,7 @@ import java.util.List;
  * idProducto, NombreProducto, MarcaProducto, CategoriaProducto, PrecioProducto,
  * StockProducto, created_at, updated_at, deleted_at
  *
- * Igual que en usuarios, no borro las filas de verdad: solo les pongo una fecha
+ * Igual que en usuarios, no borro las filas de verdad solo les pongo una fecha
  * en deleted_at para que dejen de aparecer en la lista.
  */
 public class ProductoDAO implements CrudDAO<Producto> {
